@@ -1,0 +1,31 @@
+{
+  "smiles": [
+    "Cc1ccccc1",
+    "Oc1ccccc1",
+    "Fc1ccccc1",
+    "Cc1ccncc1",
+    "Oc1ccncc1",
+    "Fc1ccncc1",
+    "CC1CCCCC1",
+    "OC1CCCCC1",
+    "FC1CCCCC1",
+    "Cc1ccsc1",
+    "Oc1ccsc1",
+    "Fc1ccsc1"
+  ],
+  "y": [
+    1.2,
+    0.6,
+    1.1,
+    0.3,
+    -0.4,
+    0.1,
+    1.6,
+    1.0,
+    1.4,
+    0.9,
+    0.4,
+    0.8
+  ],
+  "ridge": 0.1
+}
