@@ -33,3 +33,15 @@ The dense solver is intended for small studies. Scaffold partitioning alone cann
 Compare scaffold and molecule splits with paired residuals. Leave one molecule out at a time and pair its absolute error with the corresponding scaffold-held-out error. A positive gap means the scaffold split was harder. The training sizes also change, so the gap cannot be attributed entirely to structural novelty.
 
 See the [analysis](scaffoldshift/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
+
+## Reproduce the experiment
+
+**Separate scaffold exclusion from training size with matched controls**
+
+For each held-out molecule, keep the same training count as the scaffold split but sample peers without replacement from every other molecule. The test molecule never enters its own training set. Compare the observed absolute error with the mean across 100 matched draws. This controls the sample count while leaving chemistry and label distributions free to vary.
+
+```sh
+python -m scaffoldshift.experiment
+```
+
+[Experiment code](scaffoldshift/experiment.py) · [Recorded results](examples/experiment.json) · [Checks](tests/test_experiment.py)
