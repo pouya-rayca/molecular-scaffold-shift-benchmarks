@@ -11,10 +11,10 @@ def audit(data, result):
     pred, nearest = predict(k, y, np.arange(len(y)), float(data.get("ridge", 0.1)))
     gap = np.abs(result["residual"]) - np.abs(y - pred)
     by_series = {str(g): float(gap[groups == g].mean()) for g in np.unique(groups)}
-    return dict(
-        molecule_mae=float(np.abs(y - pred).mean()),
-        mae_gap=float(gap.mean()),
-        macro_gap=float(np.mean(list(by_series.values()))),
-        series_gap=by_series,
-        similarity_gain=(nearest - result["nearest_similarity"]).tolist(),
-    )
+    return {
+        "molecule_mae": float(np.abs(y - pred).mean()),
+        "mae_gap": float(gap.mean()),
+        "macro_gap": float(np.mean(list(by_series.values()))),
+        "series_gap": by_series,
+        "similarity_gain": (nearest - result["nearest_similarity"]).tolist(),
+    }

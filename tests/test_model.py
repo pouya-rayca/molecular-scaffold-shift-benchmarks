@@ -5,7 +5,7 @@ from scaffoldshift.model import analyze, encode
 
 
 def test_unseen_labels_do_not_change_predictions():
-    data = dict(smiles=["Oc1ccccc1", "Cc1ccccc1", "CC", "CCC"], y=[1, 2, 3, 4])
+    data = {"smiles": ["Oc1ccccc1", "Cc1ccccc1", "CC", "CCC"], "y": [1, 2, 3, 4]}
     a = analyze(data)
     data["y"][:2] = [20, 70]
     b = analyze(data)

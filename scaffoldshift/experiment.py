@@ -26,17 +26,19 @@ def matched_control(smiles, y, ridge, repeats, seed):
             alpha = np.linalg.solve(gram, y[train] - base)
             errors.append(abs(y[i] - base - kernel[i, train] @ alpha))
         rows.append(
-            dict(
-                training_size=count,
-                peer_fraction=float(np.mean(same)),
-                control_mae=float(np.mean(errors)),
-                held_error=float(abs(y[i] - held[i])),
-            )
+            {
+                "training_size": count,
+                "peer_fraction": float(np.mean(same)),
+                "control_mae": float(np.mean(errors)),
+                "held_error": float(abs(y[i] - held[i])),
+            }
         )
-    return dict(
-        matched_gap=float(np.mean([r["held_error"] - r["control_mae"] for r in rows])),
-        per_molecule=rows,
-    )
+    return {
+        "matched_gap": float(
+            np.mean([r["held_error"] - r["control_mae"] for r in rows])
+        ),
+        "per_molecule": rows,
+    }
 
 
 def experiment():
