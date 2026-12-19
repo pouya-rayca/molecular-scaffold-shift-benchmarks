@@ -2,7 +2,17 @@
 
 A team has measurements for several families of related compounds. Its next decision concerns a different ring system. Random splitting answers an easier question whenever close relatives land on both sides of the split.
 
-Measure the cost of chemical series shift with scaffold-held-out Tanimoto kernel regression. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
+[Replicate the comparison](RESEARCH.md) · [Run locally](#run-the-study) · [Methods](docs/methods.md) · [Verification](docs/verification.md) · [Service guide](docs/operations.md)
+
+## Should each scaffold get one vote?
+
+On the balanced fixture, weighting by molecule and by scaffold gives the same error gap. After two records are removed, the estimates separate to **0.396 and 0.330**. Choose the weighting that matches how new compounds will arrive. [See the sensitivity analysis →](RESEARCH.md)
+
+## Can a single interval procedure cover an entire unseen series?
+
+The [small example](conformal/small_sample.json) has too few calibration groups for finite 90% intervals. A [controlled shift experiment](conformal/study.json) separates changes in scaffold frequencies from changes in the conditional response. The latter can defeat the weighting correction.
+
+[Whole-series conformal calibration](conformal/README.md) · [Study implementation](conformal/)
 
 ```mermaid
 flowchart LR
@@ -13,18 +23,6 @@ flowchart LR
     E["Paired prediction errors"]
     A --> B --> C --> D --> E
 ```
-
-## Additional analysis
-
-**[Choosing regularization without using the held-out chemical series](docs/advanced-computation.md)**
-
-The core benchmark fixes its ridge penalty in advance. A researcher who tries many penalties and publishes the one with the smallest outer error has already used the test labels. The Go study makes the choice separately inside each outer split. Its output retains every candidate score so a reviewer can reconstruct the decision.
-
-```sh
-python science/export.py < examples/input.json | go run ./science
-```
-
-[Go implementation](science/main.go) · [Test cases](science/main_test.go) · [Example result](science/result.json)
 
 ## Run the study
 
@@ -46,6 +44,16 @@ The first command after installation reads [this input](examples/input.json) and
 Matched training sizes across 100 random draws per molecule. Holding out entire chemical series increased mean absolute error by 0.242 in the synthetic study.
 
 Compare the per-molecule gap with the equal-series mean. The largest series can dominate the former. Inspect the nearest training similarity next. A large error at high similarity suggests a local response discontinuity or an assay inconsistency worth reviewing.
+
+## [Choosing regularization without using the held-out chemical series](docs/advanced-computation.md)
+
+The core benchmark fixes its ridge penalty in advance. A researcher who tries many penalties and publishes the one with the smallest outer error has already used the test labels. The Go study makes the choice separately inside each outer split. Its output retains every candidate score so a reviewer can reconstruct the decision.
+
+```sh
+python science/export.py < examples/input.json | go run ./science
+```
+
+[Go implementation](science/main.go) · [Test cases](science/main_test.go) · [Example result](science/result.json)
 
 ## Read the implementation
 
