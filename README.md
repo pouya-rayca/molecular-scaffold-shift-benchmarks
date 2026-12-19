@@ -1,29 +1,53 @@
-# Scaffold Shift
+# How well does a molecular model travel to a new scaffold?
 
-Measure the cost of chemical series shift with scaffold-held-out Tanimoto kernel regression.
+A team has measurements for several families of related compounds. Its next decision concerns a different ring system. Random splitting answers an easier question whenever close relatives land on both sides of the split.
 
-## Research question
+Measure the cost of chemical series shift with scaffold-held-out Tanimoto kernel regression. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
 
-How much error is hidden by the presence of close analogues in training? For each Bemis–Murcko scaffold, hold out the entire series, center the training responses and solve (K + λI)α = y − mean(y). K contains pairwise Tanimoto similarities of radius-two Morgan bit fingerprints. Every molecule receives one prediction from a model that did not see its scaffold.
+```mermaid
+flowchart LR
+    A["Canonical structures"]
+    B["Murcko series and fingerprints"]
+    C["Hold one series out"]
+    D["Matched molecule controls"]
+    E["Paired prediction errors"]
+    A --> B --> C --> D --> E
+```
 
-## Run an experiment
+## Run the study
 
-Use Python 3.11 or 3.12. The example runs locally without API keys or a network connection after installation.
+Use Python 3.11 or 3.12 from the repository root.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[test]'
+python -m pip install -e '.[test,service]'
 scaffold-shift examples/input.json
+python -m scaffoldshift.experiment
 python -m pytest -q
 ```
 
-[Input fixture](examples/input.json) · [Example output](examples/report.json) · [Implementation](scaffoldshift/model.py)
+The first command after installation reads [this input](examples/input.json) and writes a JSON report to standard output. The second runs the [controlled study](scaffoldshift/experiment.py). Compare your output with the [reference report](examples/report.json) and [recorded experiment](examples/experiment.json). Minor floating-point differences can occur across numerical libraries.
 
-## Data and interpretation
+## What to look for
 
-Supply aligned arrays of SMILES and numeric responses in consistent units. The optional positive ridge constant defaults to 0.1. The output preserves input order and reports nearest training similarity, residuals and mean absolute error. All acyclic molecules share one group. Canonical duplicates are rejected.
+Matched training sizes across 100 random draws per molecule. Holding out entire chemical series increased mean absolute error by 0.242 in the synthetic study.
 
-## Scope
+Compare the per-molecule gap with the equal-series mean. The largest series can dominate the former. Inspect the nearest training similarity next. A large error at high similarity suggests a local response discontinuity or an assay inconsistency worth reviewing.
+
+## Read the implementation
+
+| Question | Start here |
+| --- | --- |
+| Which assumptions drive the result? | [Derivation, worked example and failure modes](docs/methods.md) |
+| What does the estimator actually compute? | [Core implementation](scaffoldshift/model.py) and [audit](scaffoldshift/audit.py) |
+| Which checks are independent? | [Verification protocol](docs/verification.md) and [Rust computation](native/check.rs) |
+| How are runs stored and compared? | [Architecture and transaction model](docs/architecture.md) |
+| How do I replay a batch? | [Operator guide](docs/operations.md) |
+| How do I challenge the assumptions? | [Tests](tests) and [experiment design](docs/experiment.md) |
+
+## Scope and provenance
 
 The dense solver is intended for small studies. Scaffold partitioning alone cannot establish prospective validity. Salt stripping, tautomer standardization and assay harmonization are upstream decisions. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
+
+This research prototype includes AI-assisted code and documentation. The model, audit, experiment and Rust calculation are specific to this project. The local run service, Go client and Java comparison utility follow a shared implementation across the portfolio so each repository can run independently.

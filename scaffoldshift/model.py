@@ -53,10 +53,10 @@ def analyze(data):
     if not np.isfinite(ridge) or ridge <= 0:
         raise ValueError("ridge must be positive")
     estimate, sim = predict(kernel, y, groups, ridge)
-    return dict(
-        scaffold=groups.tolist(),
-        prediction=estimate.tolist(),
-        residual=(y - estimate).tolist(),
-        nearest_similarity=sim.tolist(),
-        mae=float(np.abs(y - estimate).mean()),
-    )
+    return {
+        "scaffold": groups.tolist(),
+        "prediction": estimate.tolist(),
+        "residual": (y - estimate).tolist(),
+        "nearest_similarity": sim.tolist(),
+        "mae": float(np.abs(y - estimate).mean()),
+    }

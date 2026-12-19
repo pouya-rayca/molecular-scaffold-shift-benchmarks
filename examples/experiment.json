@@ -1,0 +1,125 @@
+{
+  "matched_gap": 0.24180481465436793,
+  "per_molecule": [
+    {
+      "control_mae": 0.09131212156132008,
+      "held_error": 0.33746418279297324,
+      "peer_fraction": 0.99,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.06584173476177786,
+      "held_error": 0.2530475274021078,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.2985334060447506,
+      "held_error": 0.5027528504144099,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.4123146871532587,
+      "held_error": 0.5859879580851773,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.4383066887795205,
+      "held_error": 0.9652619807229987,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.5660466747386623,
+      "held_error": 1.0620992523654245,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.15806466865037097,
+      "held_error": 0.7738024535682656,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.07364233399457229,
+      "held_error": 0.6777035206358795,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.1069342285343628,
+      "held_error": 0.5300469983075805,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.07731981329788676,
+      "held_error": 0.47195254091234584,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.4109541765360227,
+      "held_error": 0.7829435776473713,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.5729068894968575,
+      "held_error": 0.8866072565590466,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.298033393762422,
+      "held_error": 0.4710284238030972,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.44657854196044844,
+      "held_error": 0.5957717090290403,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.062339690132004195,
+      "held_error": 0.22446111638528787,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.20020155499877174,
+      "held_error": 0.10069091883737036,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.10031343017867482,
+      "held_error": 0.07757658094554445,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.24384304149759084,
+      "held_error": 0.03095631269648394,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.2267310261156355,
+      "held_error": 0.30861217954945874,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    },
+    {
+      "control_mae": 0.3742546223423679,
+      "held_error": 0.4218016769647731,
+      "peer_fraction": 1.0,
+      "training_size": 16
+    }
+  ]
+}
