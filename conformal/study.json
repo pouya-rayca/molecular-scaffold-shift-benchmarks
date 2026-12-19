@@ -1,0 +1,135 @@
+{
+  "alpha": 0.1,
+  "calibration_count": 79,
+  "mean_shifted_effective_groups": 30.96826535771568,
+  "repeats": 1200,
+  "scenarios": {
+    "conditional_shift": {
+      "methods": {
+        "pooled": {
+          "mean_finite_width": 5.311298409352176,
+          "mean_within_series": 0.5915277777777778,
+          "monte_carlo_95": [
+            0.34968566637256415,
+            0.40443478044277703
+          ],
+          "rare_series": 0.12573443008225618,
+          "rare_trials": 851,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.37666666666666665
+        },
+        "series": {
+          "mean_finite_width": 6.967077788990741,
+          "mean_within_series": 0.6854166666666667,
+          "monte_carlo_95": [
+            0.43197340691974107,
+            0.4882818731284777
+          ],
+          "rare_series": 0.2408930669800235,
+          "rare_trials": 851,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.46
+        },
+        "weighted_series": {
+          "mean_finite_width": 11.043595757566067,
+          "mean_within_series": 0.8802777777777777,
+          "monte_carlo_95": [
+            0.6939247941435295,
+            0.7446711655912671
+          ],
+          "rare_series": 0.6051703877790834,
+          "rare_trials": 851,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.72
+        }
+      },
+      "paired_coverage_gain": 0.26,
+      "paired_gain_mcse": 0.012667559191884595
+    },
+    "exchangeable": {
+      "methods": {
+        "pooled": {
+          "mean_finite_width": 5.311298409352176,
+          "mean_within_series": 0.9333333333333333,
+          "monte_carlo_95": [
+            0.8243013160967418,
+            0.8651582418196997
+          ],
+          "rare_series": 0.25,
+          "rare_trials": 228,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.8458333333333333
+        },
+        "series": {
+          "mean_finite_width": 6.967077788990741,
+          "mean_within_series": 0.961111111111111,
+          "monte_carlo_95": [
+            0.8754860555225067,
+            0.9103317056690038
+          ],
+          "rare_series": 0.45614035087719296,
+          "rare_trials": 228,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.8941666666666667
+        },
+        "weighted_series": {
+          "mean_finite_width": 6.967077788990741,
+          "mean_within_series": 0.961111111111111,
+          "monte_carlo_95": [
+            0.8754860555225067,
+            0.9103317056690038
+          ],
+          "rare_series": 0.45614035087719296,
+          "rare_trials": 228,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.8941666666666667
+        }
+      },
+      "paired_coverage_gain": 0.0,
+      "paired_gain_mcse": 0.0
+    },
+    "mixture_shift": {
+      "methods": {
+        "pooled": {
+          "mean_finite_width": 5.311298409352176,
+          "mean_within_series": 0.7851388888888888,
+          "monte_carlo_95": [
+            0.4667728916027593,
+            0.5232590184032679
+          ],
+          "rare_series": 0.2925969447708578,
+          "rare_trials": 851,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.495
+        },
+        "series": {
+          "mean_finite_width": 6.967077788990741,
+          "mean_within_series": 0.8730555555555556,
+          "monte_carlo_95": [
+            0.6166577871747542,
+            0.670755474318124
+          ],
+          "rare_series": 0.500587544065805,
+          "rare_trials": 851,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.6441666666666667
+        },
+        "weighted_series": {
+          "mean_finite_width": 11.043595757566067,
+          "mean_within_series": 0.9770833333333333,
+          "monte_carlo_95": [
+            0.8933706192108694,
+            0.9256741086272168
+          ],
+          "rare_series": 0.8742655699177438,
+          "rare_trials": 851,
+          "unbounded_fraction": 0.0,
+          "whole_series": 0.9108333333333334
+        }
+      },
+      "paired_coverage_gain": 0.26666666666666666,
+      "paired_gain_mcse": 0.01277101713628202
+    }
+  },
+  "seed": 2026
+}

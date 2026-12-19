@@ -5,6 +5,8 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -36,3 +38,4 @@ jobs:
       - run: go vet ./...
       - run: go test ./...
       - run: python science/export.py < examples/input.json | go run ./science
+      - run: python -m conformal evaluate examples/input.json --ridge-grid 0.01 0.1 1

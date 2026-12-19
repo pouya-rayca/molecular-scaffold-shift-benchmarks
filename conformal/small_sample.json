@@ -1,0 +1,72 @@
+{
+  "alpha": 0.1,
+  "bounded": false,
+  "calibration_maxima": {
+    "c1ccccc1": 0.6726100138612409
+  },
+  "mean_width": null,
+  "normalized_radius": null,
+  "row_coverage": 1.0,
+  "scale_floor": 0.1,
+  "seed": 19,
+  "selected_ridge": 0.01,
+  "series_coverage": 1.0,
+  "smallest_bounded_alpha": 0.5,
+  "test_rows": [
+    {
+      "covered": true,
+      "lower": null,
+      "observed": 0.9,
+      "prediction": 0.5895257060084117,
+      "row": 9,
+      "scaffold": "c1ccsc1",
+      "scale": 0.9671412050576531,
+      "upper": null
+    },
+    {
+      "covered": true,
+      "lower": null,
+      "observed": 0.4,
+      "prediction": 0.3760569564867106,
+      "row": 10,
+      "scaffold": "c1ccsc1",
+      "scale": 0.9671412050576531,
+      "upper": null
+    },
+    {
+      "covered": true,
+      "lower": null,
+      "observed": 0.8,
+      "prediction": 0.5272564206705878,
+      "row": 11,
+      "scaffold": "c1ccsc1",
+      "scale": 0.9671412050576531,
+      "upper": null
+    }
+  ],
+  "test_series": {
+    "c1ccsc1": {
+      "all_covered": true,
+      "count": 3,
+      "row_fraction": 1.0
+    }
+  },
+  "training_scaffolds": [
+    "C1CCCCC1",
+    "c1ccncc1"
+  ],
+  "tuning": [
+    {
+      "macro_mae": 1.333333333333333,
+      "ridge": 0.01
+    },
+    {
+      "macro_mae": 1.3333333333333333,
+      "ridge": 0.1
+    },
+    {
+      "macro_mae": 1.3333333333333333,
+      "ridge": 1.0
+    }
+  ]
+}
