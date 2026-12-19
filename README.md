@@ -27,3 +27,9 @@ Supply aligned arrays of SMILES and numeric responses in consistent units. The o
 ## Scope
 
 The dense solver is intended for small studies. Scaffold partitioning alone cannot establish prospective validity. Salt stripping, tautomer standardization and assay harmonization are upstream decisions. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
+
+## Validation study
+
+Compare scaffold and molecule splits with paired residuals. Leave one molecule out at a time and pair its absolute error with the corresponding scaffold-held-out error. A positive gap means the scaffold split was harder. The training sizes also change, so the gap cannot be attributed entirely to structural novelty.
+
+See the [analysis](scaffoldshift/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
