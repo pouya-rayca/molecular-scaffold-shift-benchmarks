@@ -14,6 +14,18 @@ flowchart LR
     A --> B --> C --> D --> E
 ```
 
+## Additional analysis
+
+**[Choosing regularization without using the held-out chemical series](docs/advanced-computation.md)**
+
+The core benchmark fixes its ridge penalty in advance. A researcher who tries many penalties and publishes the one with the smallest outer error has already used the test labels. The Go study makes the choice separately inside each outer split. Its output retains every candidate score so a reviewer can reconstruct the decision.
+
+```sh
+python science/export.py < examples/input.json | go run ./science
+```
+
+[Go implementation](science/main.go) · [Test cases](science/main_test.go) · [Example result](science/result.json)
+
 ## Implementation map
 
 | Language | Module | Responsibility |
